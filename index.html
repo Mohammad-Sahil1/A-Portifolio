@@ -77,14 +77,16 @@
     </script>
     <style>
         body {
-            background-color: #0a1628;
+            /* Make background transparent to show video */
+            background-color: transparent;
             color: #e2e8f0;
             font-family: 'Inter', sans-serif;
             scroll-behavior: smooth;
         }
 
         .card {
-            background: linear-gradient(145deg, #132544, #0f1e3a);
+            background: linear-gradient(145deg, rgba(19, 37, 68, 0.85), rgba(15, 30, 58, 0.85));
+            backdrop-filter: blur(8px);
             border: 1px solid rgba(59, 130, 246, 0.12);
             border-radius: 12px;
             transition: all 0.3s ease;
@@ -108,7 +110,8 @@
         }
 
         .btn-outline {
-            background: transparent;
+            background: rgba(10, 22, 40, 0.5);
+            backdrop-filter: blur(4px);
             border: 1px solid rgba(59, 130, 246, 0.4);
             color: #60a5fa;
             font-weight: 600;
@@ -116,12 +119,13 @@
             transition: all 0.2s ease;
         }
         .btn-outline:hover {
-            background: rgba(59, 130, 246, 0.1);
+            background: rgba(59, 130, 246, 0.2);
             border-color: #3b82f6;
         }
 
         .tag {
             background: rgba(59, 130, 246, 0.1);
+            backdrop-filter: blur(4px);
             border: 1px solid rgba(59, 130, 246, 0.25);
             color: #60a5fa;
             font-family: 'JetBrains Mono', monospace;
@@ -131,7 +135,8 @@
         }
 
         .achievement-bar {
-            background: linear-gradient(135deg, #0f1e3a, #132544);
+            background: linear-gradient(135deg, rgba(15, 30, 58, 0.8), rgba(19, 37, 68, 0.8));
+            backdrop-filter: blur(8px);
             border: 1px solid rgba(59, 130, 246, 0.15);
             border-radius: 12px;
         }
@@ -156,6 +161,8 @@
         .grid-bg {
             background-image: radial-gradient(circle at 1px 1px, rgba(59, 130, 246, 0.06) 1px, transparent 0);
             background-size: 32px 32px;
+            /* Added a semi-transparent dark overlay to keep text readable over the video */
+            background-color: rgba(10, 22, 40, 0.5); 
         }
 
         .fade-in {
@@ -167,12 +174,29 @@
             opacity: 1;
             transform: translateY(0);
         }
+
+        /* Video Background CSS */
+        .video-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -10;
+            pointer-events: none;
+        }
     </style>
 </head>
 <body class="overflow-x-hidden grid-bg">
 
+<!-- Fullscreen Looping Video Background from Velorah Prompt -->
+<video autoPlay loop muted playsInline class="video-bg">
+    <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260314_131748_f2ca2a28-fed7-44c8-b9a9-bd9acdd5ec31.mp4" type="video/mp4">
+</video>
+
 <!-- Navigation -->
-<nav class="fixed top-0 w-full z-50 bg-[#0a1628]/95 backdrop-blur-md border-b border-blue-accent/15">
+<nav class="fixed top-0 w-full z-50 bg-[#0a1628]/80 backdrop-blur-md border-b border-blue-accent/15">
     <div class="flex justify-between items-center max-w-[1200px] mx-auto px-4 md:px-16 h-16">
         <div class="font-semibold text-lg text-text-primary flex items-center gap-3">
             <span class="text-blue-accent">Mohammad Sahil</span>
@@ -183,7 +207,7 @@
             <span class="material-symbols-outlined">menu</span>
         </div>
 
-        <div id="mobileMenu" class="hidden md:hidden absolute top-16 left-0 w-full bg-navy-deep border-b border-blue-accent/15 flex-col gap-2 p-4">
+        <div id="mobileMenu" class="hidden md:hidden absolute top-16 left-0 w-full bg-navy-deep/95 backdrop-blur-xl border-b border-blue-accent/15 flex-col gap-2 p-4">
             <a class="nav-link px-4 py-3 block" href="#home">Home</a>
             <a class="nav-link px-4 py-3 block" href="#about">About</a>
             <a class="nav-link px-4 py-3 block" href="#projects">Projects</a>
@@ -534,7 +558,7 @@
 </main>
 
 <!-- Footer -->
-<footer class="w-full py-12 bg-[#050d1a] border-t border-blue-accent/15 mt-12">
+<footer class="w-full py-12 bg-[#050d1a]/80 backdrop-blur-md border-t border-blue-accent/15 mt-12">
     <div class="flex flex-col md:flex-row justify-between items-center max-w-[1200px] mx-auto px-4 md:px-16 gap-6">
         <div>
             <div class="text-blue-light font-semibold mb-1">Mohammad Sahil</div>
